@@ -1,8 +1,17 @@
 SRSHostVM is a Photon OS virtual machine with a prepared Kubernetes cluster to run **Script Runtime Service for vSphere (SRS)**. The **Script Runtime Service for vSphere 1.0.0** helm chart and binaries are embedded in the virtual machine.<br/>
 <br/>
-**VM Login**<br/>
+**1. Download and deploy SRS Host VM ovf**<br/><br/>
+Download SRSHostVM.ovf and vmdk files. The VM has only one vmdk which is chunked into three pieces to satisfy the GitHub requirement for uploading files.<br/><br/>
+
+- vSphere Web Client has issues with deploying OVF with chunked vmdk files, merging the chunks into a single file might be required. [KB Article](https://kb.vmware.com/s/article/2148588).<br/>
+- [ovftool](https://docs.vmware.com/en/VMware-Cloud-on-AWS/services/com.vmware.vsphere.vmc-aws-manage-data-center-vms.doc/GUID-6DA60A4B-323A-4F11-BD90-834D601F89BB.html) and [PowerCLI](https://vdc-repo.vmware.com/vmwb-repository/dcr-public/6fb85470-f6ca-4341-858d-12ffd94d975e/4bee17f3-579b-474e-b51c-898e38cc0abb/doc/Import-VApp.html) ovf deploy work seamlessly with chunked vmdks.<br/>
+<br/>
+
+**2. VM Login**<br/><br/>
 The default password for the root user is _changeme_. However, the user will be prompted to change the password during the first login.<br/>
 <br/>
+
+
 **Install Script Runtime Service for vSphere**<br/>
 <br/>
 The helm chart is available in the **~/srs** directory.<br/>

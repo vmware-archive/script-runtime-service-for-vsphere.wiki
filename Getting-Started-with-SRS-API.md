@@ -15,7 +15,7 @@ Response:<br/>
 x-srs-api-key: b3133982-93ea-4f92-ba03-2e122c1e0fd8
 ```
 
-`x-srs-api-key` header contains the issued authorization token it should be used for further SES API calls<br/>
+`x-srs-api-key` header contains the issued authorization token which should be used to authorize further SRS API calls<br/>
 <br/>
 The available Swagger UI on `https://<srs hostname>/swagger` can invoke the API. Use the `Authorize` and `Try it out` buttons to interact with the API<br>
 

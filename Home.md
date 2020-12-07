@@ -11,3 +11,8 @@ The **Script Runtime Service for vSphere** (SRS) is a Kubernetes web service app
 
 **Required deployment infrastructure**
 - A Kubernetes cluster with network access to the management interface of the target vCenter Servers
+
+**Contents**
+
+- [Insall SRS](Install-SRS.md)
+- [Getting Started with SRS Host VM](Getting-Started-with-SRSHostVM.md)

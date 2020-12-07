@@ -11,6 +11,7 @@ Download SRSHostVM.ovf and vmdk files. The VM has only one vmdk which is chunked
 The default password for the root user is _changeme_. However, the user will be prompted to change the password during the first login.<br/>
 <br/>
 
+![SRSHostVMInitialLogin.jpg](img/SRSHostVMInitialLogin.jpg)
 
 **Install Script Runtime Service for vSphere**<br/>
 <br/>

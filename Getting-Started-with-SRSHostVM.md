@@ -13,15 +13,15 @@ The default password for the root user is _changeme_. However, the user will be 
 
 ![SRSHostVMInitialLogin.jpg](img/SRSHostVMInitialLogin.jpg)
 
-**Install Script Runtime Service for vSphere**<br/>
+**3. Install Script Runtime Service for vSphere**<br/>
 <br/>
 The helm chart is available in the **~/srs** directory.<br/>
 <br/>
-Installation process registers the **Script Runtime Service for vSphere** to a target vCenter Server. User with vSphere Administrator privileges performs the installation specifying target **vCenter Server address**, **username**, and **password** required for the vCenter registration.<br/>
+The installation process registers the **Script Runtime Service for vSphere** to a target vCenter Server. User with vSphere Administrator privileges performs the installation specifying target **vCenter Server address**, **username**, and **password** required for the vCenter registration.<br/>
 <br/>
 **Install command**<br/>
 ```bash
-helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>']
+helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>'] [--set srsconfigure_ingress_tls=false|true]
 ```
 **Parameters**
 | Name              | Description                                                                        |
@@ -31,8 +31,34 @@ helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user
 | vc.password       | Password of the vc.user                                                            |
 | vc.tls_thumbprint | Optional. SHA1 thumbprint of the vCenter Server TLS certificate. If vCenter Server is using self-signed/default TLS certificates, this parameter is used to verify the vCenter TLS certificate during the registration process.|
 |srs.service.hostname|FQDN of the Script Runtime Service. The installation process uses this value to generate a self-signed certificate for TLS termination and to configure the Kubernetes Ingress to do the TLS termination on this hostname. SRS is also registered with this hostname in the target vCenter Lookup Service.|
+|configure_ingress_tls  | Default value is false. 
 
 **Example**<br/>
 ```bash
-helm install~/srs --generate-name --set vc.address='10.23.80.118' --set vc.user='administrator@vsphere.local' --set vc.password='Pa$$word' --set srs.service.hostname='srs.mydomain.com' --set vc.tls_thumbprint='71b11ca6e4861c86f74f33f802aa43f6c9e62f56'
+helm install ~/srs --generate-name --set vc.address='10.23.80.118' --set vc.user='administrator@vsphere.local' --set vc.password='Pa$$w0rd' --set srs.service.hostname='srs.mydomain.com' --set vc.tls_thumbprint='71b11ca6e4861c86f74f33f802aa43f6c9e62f56'
 ```
+
+![HelmInstall.jpg](img/HelmInstall.jpg)
+
+**4. Access SRS API**<br/>
+<br/>
+SRS API reference is available on the https://<srs.service.hostname>/swagger<br/>
+<br/>
+
+![SRSAPIReference.jpg](img/SRSAPIReference.jpg)
+
+**Tips and Tricks**
+
+- SRS Host VM runs KinD Kubernetes cluster with NGINX ingress controller. The NGINX ingress controller routes the incoming HTTPS traffic to the Script Runtime Service API Gateway service.
+- The installation creates a self-signed Tls certificate. The Kubernetes ingress controller routes the traffic to the `srs.service.hostname` and uses this certificate for Tls termination. The specific of ingress routing requires to access the SRS using the `srs.service.hostname` but not the VM IP address.
+
+![SRSAPIReference.jpg](img/SrsSelfSignedCertificate.jpg)
+
+- It is possible to use the VM IP address to access the service, but the Tls certificate will be the Tls certificate of the NGINX ingress controller. If you want to use the VM IP address to access the service use `--set srs.configure_ingress_tls=false` on install or update it post-install with the helm upgrade command
+
+```bash
+helm upgrade <helm release name> ./srs --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>']  --set srs.configure_ingress_tls=false
+```
+
+![SrsThroughIP.jpg](img/SrsThroughIP.jpg)
+

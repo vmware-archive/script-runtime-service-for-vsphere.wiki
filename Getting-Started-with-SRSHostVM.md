@@ -31,7 +31,7 @@ helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user
 | vc.password       | Password of the vc.user                                                            |
 | vc.tls_thumbprint | Optional. SHA1 thumbprint of the vCenter Server TLS certificate. If vCenter Server is using self-signed/default TLS certificates, this parameter is used to verify the vCenter TLS certificate during the registration process.|
 |srs.service.hostname|FQDN of the Script Runtime Service. The installation process uses this value to generate a self-signed certificate for TLS termination and to configure the Kubernetes Ingress to do the TLS termination on this hostname. SRS is also registered with this hostname in the target vCenter Lookup Service.|
-|srs.configure_ingress_tls  | Specifies whether to configure the TLS termination rule on the SRS Ingress resource or not. If this value is set to false, TLS is not configured on the ingress resource. The traffic to the service depends on the configured Ingress Controller of the cluster. The defaulte value is true| 
+|srs.configure_ingress_tls  | Specifies whether to configure the TLS termination rule on the SRS Ingress resource or not. If this value is set to false, TLS is not configured on the ingress resource. The traffic to the service depends on the configured Ingress Controller of the cluster. The default value is **true**| 
 
 **Example**<br/>
 ```bash

@@ -1,5 +1,3 @@
-# Install SRS
-
 ## Prerequisites
 - A Kubernetes cluster
 - vCenter Server 6.5 or above
@@ -51,7 +49,7 @@ kubectl get pod -n script-runtime-service
 ```
 
 ### 4. Verify the SRS API is available
-Ingress controller routes the traffic through the SRS ingress so that SRS API must be available on the ingress controller EXTERNAL IP. DNS for this external IP must be configured with the given SRS hostname.<br/>
+Ingress controller routes the traffic through the SRS ingress resource so that SRS API must be available on the ingress controller EXTERNAL IP. DNS for this external IP must be configured with the given SRS hostname.<br/>
 <br/>
 Verify that the SRS API is accessible on
 ```

@@ -21,7 +21,7 @@ The installation process registers the **Script Runtime Service for vSphere** to
 <br/>
 **Install command**<br/>
 ```bash
-helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>'] [--set srsconfigure_ingress_tls=false|true]
+helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>'] [--set srs.configure_ingress_tls=false]
 ```
 **Parameters**
 | Name              | Description                                                                        |
@@ -31,11 +31,11 @@ helm install ~/srs --generate-name --set vc.address='<vc address>' --set vc.user
 | vc.password       | Password of the vc.user                                                            |
 | vc.tls_thumbprint | Optional. SHA1 thumbprint of the vCenter Server TLS certificate. If vCenter Server is using self-signed/default TLS certificates, this parameter is used to verify the vCenter TLS certificate during the registration process.|
 |srs.service.hostname|FQDN of the Script Runtime Service. The installation process uses this value to generate a self-signed certificate for TLS termination and to configure the Kubernetes Ingress to do the TLS termination on this hostname. SRS is also registered with this hostname in the target vCenter Lookup Service.|
-|configure_ingress_tls  | Default value is false. 
+|srs.configure_ingress_tls  | Specifies whether to configure the TLS termination rule on the SRS Ingress resource or not. If this value is set to false, TLS is not configured on the ingress resource. The traffic to the service depends on the configured Ingress Controller of the cluster. The defaulte value is true| 
 
 **Example**<br/>
 ```bash
-helm install ~/srs --generate-name --set vc.address='10.23.80.118' --set vc.user='administrator@vsphere.local' --set vc.password='Pa$$w0rd' --set srs.service.hostname='srs.mydomain.com' --set vc.tls_thumbprint='71b11ca6e4861c86f74f33f802aa43f6c9e62f56'
+helm install ~/srs --generate-name --set vc.address='10.10.10.10' --set vc.user='user@vsphere.local' --set vc.password='password' --set srs.service.hostname='srs.mydomain.com' --set vc.tls_thumbprint='71b11ca6e4861c86f74f33f802aa43f6c9e62f56'
 ```
 
 ![HelmInstall.jpg](img/HelmInstall.jpg)

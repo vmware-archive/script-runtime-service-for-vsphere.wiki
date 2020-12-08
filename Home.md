@@ -22,6 +22,6 @@ The **Script Runtime Service for vSphere** (SRS) is a Kubernetes web service app
    - [Initial Configuration](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Initial-Configuration)
    - [Install with Custom Settings](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Install-with-Custom-Settings)
    - [Update Settings](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Update-Settings)
-   - [Uninstall](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Uninstall)
+   - [Uninstall](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Unsintall)
    - [Replace TLS Certificate](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Replace-TLS-Certificate)
    - [Refresh VMCA Root Certificates](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Refresh-VMCA-Root-Certificates)

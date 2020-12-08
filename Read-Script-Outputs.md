@@ -1,0 +1,6 @@
+Script output objects are presented as a list of objects formatted in the requested format by the user. There are two supported formats Text and Json. Text format is a table format of the output objects produced by a script similar to format that is displayed in the console. Json format presents each object as an item in the results list. Json format allows programmable consumption of the objects. In addition to object properties, the type information of the PowerShell object is serialized in Json format. The format of the output objects is requested with the Script Execution request. SRS handles the output formatting running a PowerShell script that formats the output in the PowerShell runtime once the requested script in the Script Execution completes. That is why SRS needs to know the desired format of the output objects initially when the script execution is requested.SRS does not perform any additional actions for formatting objects on the script output objects retrieval. Objects are formatted once in SRS at the end of a script execution with a specific PowerShell script and are stored. When the user requests script execution outputs, SRS loads them from the store and returns them.<br/>
+<br/>
+Get a script execution output objects API is
+```
+GET /api/script-executions/{id}/output
+```

@@ -18,6 +18,6 @@ The **Script Runtime Service for vSphere** (SRS) is a Kubernetes web service app
 - [Install SRS on a VM](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Getting-Started-with-SRSHostVM)
 - [Try SRS API](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Getting-Started-with-SRS-API)
 - [Architecture](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Architecture)
-- [Install and Configure SRS with Helm](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Install-and-Configure-SRS-with-Helm.md)
+- [Install and Configure SRS with Helm](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Install-and-Configure-SRS-with-Helm)
    - [Initial Configuration](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Initial-Configuration)
    - [Install with Custom Settings](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Install-with-Custom-Settings)

@@ -17,7 +17,7 @@ helm list
 ### 3. Update the TLS certificate on vCenter Server which SRS is registered to.
 To update the vCenter registration with the new TLS certificate, use the helm upgrade command which updates the SRS endpoint in the vCenter Inventory Service with the new TLS certificate.
 ```bash
-helm upgrade <srs helm release name> <srs helm chart> --set vc.address='<>' --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>']
+helm upgrade <srs helm release name> <srs helm chart> --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>']
 ```
 
 ### Example:

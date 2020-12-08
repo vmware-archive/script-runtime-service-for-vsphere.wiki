@@ -13,7 +13,7 @@ helm list
 
 ### 2. To update CA certificates, run `helm upgrade` command
 ```bash
-helm upgrade <srs helm release name> <srs helm chart> --set vc.address='<>' --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>']
+helm upgrade <srs helm release name> <srs helm chart> --set vc.address='<vc address>' --set vc.user='<vc administrator user>' --set vc.password='<password>' --set srs.service.hostname='<SRS service FQDN>' [--set vc.tls_thumbprint='<Sha1 VC Tls Certificate thumbprint>']
 ```
 
 ### Example:

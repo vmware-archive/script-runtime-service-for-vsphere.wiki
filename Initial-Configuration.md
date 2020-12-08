@@ -17,7 +17,7 @@
 
 | Name              | Description                                                         |Default value |
 |-------------------|---------------------------------------------------------------------|--------------|
-|srs.pclirunspace_image.repository       |Repository of the Runspace image|projects.registry.vmware.com/script_runtime_service/pclirunspace   |
+|srs.pclirunspace_image.repository       |Repository of the Runspace image|   |
 |srs.pclirunspace_image.tag              |Runspace image tag. The tag matches the official PowerCLI version. PowerCLI 12.1 and above are available as runspace image tags.  |12.1|
 |srs.service.limits.max_number_runspaces |Maximum number of running Runspaces. This setting defines the number of parallel running Runspace containers for all users. The maximum number of runspaces is limited because the size of the Kubernetes cluster can be different. The resources a specific Runspace takes depends on the scripts that run in this Runspace.   |5 |
 |srs.service.limits.max_runspace_idle_minutes  |SRS automatically shuts down Runspaces that do not run scripts. This setting defines the maximum time in minutes that Runspace can live without running scripts. If this time elapses, SRS schedules the Runspace for deletion.|10|

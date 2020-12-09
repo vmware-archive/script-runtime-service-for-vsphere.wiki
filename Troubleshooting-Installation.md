@@ -30,7 +30,7 @@ Check the pod logs for errors. Errors in the log provide enough information for 
 kubectl logs <register pod name> -n script-runtime-service
 ```
 
-#### 4. In case there are errors caused by incorrect user input, delete current helm installation, fix the errors, then run `helm install` again.
+#### 4. In case there are errors caused by incorrect user input, delete the current helm installation, fix the errors, then run `helm install` again.
 
 Always use `helm delete` to remove a SRS installation to prevent remaining SRS registration on the VC.<br/>
 <br/>
@@ -39,4 +39,9 @@ Use `helm list` to get the srs installation name.<br/>
 The delete command is:
 ```bash
 helm delete <srs installation name>
+```
+
+#### 5. In case `helm delete` fails, delete the `script-runtime-service` namespace which will delete all the SRS resources.
+```bash
+kubectl delete namespace script-runtime-service
 ```

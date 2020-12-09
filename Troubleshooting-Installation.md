@@ -41,7 +41,12 @@ The delete command is:
 helm delete <srs installation name>
 ```
 
-#### 5. In case `helm delete` fails, delete the `script-runtime-service` namespace which will delete all the SRS resources.
+#### 5. In case `helm delete` fails in the `srs-unregister` pod
+##### a. check the logs of this pod
+```bash
+kubectl logs <register pod name> -n script-runtime-service
+```
+##### b. delete the `script-runtime-service` namespace which will delete all the SRS resources.
 ```bash
 kubectl delete namespace script-runtime-service
 ```

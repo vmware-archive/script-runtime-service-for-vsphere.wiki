@@ -10,9 +10,8 @@
 ### 1. Add the Script Runtime Service helm repository<br/>
 ```bash
 helm repo add script_runtime_service https://projects.registry.vmware.com/chartrepo/script_runtime_service
-"script_runtime_service" has been added to your repositories
 ```
-
+"script_runtime_service" has been added to your repositories<br/>
 ### 2. Install SRS with target vCenter Server parameters
 
 Specify the vCenter Server address, administrator user name, password, and in case vCenter Server uses a self-signed TLS certificate specify the TLS certificate SHA1 thumbprint.

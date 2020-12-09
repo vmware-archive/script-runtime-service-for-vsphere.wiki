@@ -47,7 +47,11 @@ SRS API reference is available on the https://<srs.service.hostname>/swagger<br/
 
 ![SRSAPIReference.jpg](img/SRSAPIReference.jpg)
 
-**Tips and Tricks**
+**5. Troubleshooting Installation Issues**<br/>
+
+[Troubleshooting Installation Issues](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Troubleshooting-Installation)
+
+**6. Tips and Tricks**
 
 - SRS Host VM runs KinD Kubernetes cluster with NGINX ingress controller. The NGINX ingress controller routes the incoming HTTPS traffic to the Script Runtime Service API Gateway service.
 - The installation creates a self-signed Tls certificate. The Kubernetes ingress controller routes the traffic to the `srs.service.hostname` and uses this certificate for Tls termination. The specific of ingress routing requires to access the SRS using the `srs.service.hostname` but not the VM IP address.

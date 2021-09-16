@@ -39,3 +39,4 @@ The **Script Runtime Service for vSphere** (SRS) is a Kubernetes web service app
 - [Troubleshooting](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Troubleshooting)
    - [Installation](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Troubleshooting-Installation)
    - [PowerCLI Connection Issues](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Troubleshooting-PowerCLI-Connection-Issues)
+- [Known Issues](https://github.com/vmware/script-runtime-service-for-vsphere/wiki/Known-Issues)
